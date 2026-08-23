@@ -1,0 +1,52 @@
+# Requirements copied from jvomiranda/Schizophrenia-BERT-Lexico-grammatical
+#
+# Covers every third-party import used across Notebooks/*.py:
+#   pos_tagger.py, masker.py                 -> spaCy annotation pipeline
+#   masked_probabilities.py                  -> BERT baseline/masked inference
+#   experiment2_anovas.py, experiment2_lr.py,
+#   markovblanket.py                         -> Markov Blanket feature selection
+#
+# NOTE ON VERSIONS: the original analyses were run on Google Colab and no
+# `pip freeze` / lockfile from that runtime was preserved in this repository.
+# The floors below reflect the minimum versions needed for the APIs the
+# scripts actually call (e.g., pandas `groupby(..., observed=True)`), not a
+# reproduction of the exact Colab build. If you need an exact match to the
+# published results, pin each package to the newest release available at the
+# time the corresponding experiment was run.
+#
+# NOTE ON GOOGLE COLAB: several scripts contain `from google.colab import
+# files` / `!pip install` lines left over from their original Colab
+# notebooks (see each file's module docstring). `google-colab` is not a
+# publicly installable package and is NOT listed below -- remove or guard
+# those lines before running a script locally.
+
+# ---- Core data handling ----
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1          # pandas engine for reading/writing Datasets/data_sheets.xlsx
+
+# ---- Statistics ----
+statsmodels>=0.14
+scipy>=1.10             # transitive dependency of statsmodels/scikit-learn, pinned for reproducibility
+
+# ---- Plotting ----
+matplotlib>=3.7
+
+# ---- Linguistic annotation (pos_tagger.py, masker.py) ----
+spacy>=3.7
+spacy-transformers>=1.3 # backend required by the en_core_web_trf pipeline
+# en_core_web_trf is a spaCy *model*, not a PyPI package resolvable by name.
+# Install it after the above with:
+#   python -m spacy download en_core_web_trf
+
+# ---- BERT inference (masked_probabilities.py) ----
+torch>=2.0               # install a CUDA build from https://pytorch.org/get-started/locally/ for GPU support
+transformers>=4.30
+
+# ---- Markov Blanket analysis (markovblanket.py) ----
+PyImpetus>=4.1
+xgboost>=1.7
+scikit-learn>=1.2        # transitive dependency of PyImpetus (train_test_split, KFold, StratifiedKFold)
+
+# ---- Utilities ----
+tqdm>=4.65
